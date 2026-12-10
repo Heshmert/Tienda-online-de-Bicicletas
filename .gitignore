@@ -5,3 +5,7 @@ ContactsController.js
 database.db
 .vscode
 .env
+# Runtime data
+src/data/
+dist/data/
+*.sqlite

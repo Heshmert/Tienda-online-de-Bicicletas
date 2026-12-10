@@ -1,14 +1,15 @@
 // src/services/RecaptchaService.ts
 
 import fetch from 'node-fetch';
-import dotenv from 'dotenv';
+
+import { env } from '../config/env';
 
 export default class RecaptchaService {
     private secretKey: string | undefined;
     private verifyUrl: string = 'https://www.google.com/recaptcha/api/siteverify';
 
     constructor() {
-        this.secretKey = process.env.RECAPTCHA_SECRET_KEY;
+        this.secretKey = env.recaptcha.secretKey || undefined;
         if (!this.secretKey) {
             console.warn('ADVERTENCIA: La clave secreta de reCAPTCHA (RECAPTCHA_SECRET_KEY) no está configurada en .env. La verificación reCAPTCHA no funcionará.');
         }

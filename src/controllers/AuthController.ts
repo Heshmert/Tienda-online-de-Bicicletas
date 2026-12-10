@@ -1,93 +1,83 @@
 import { Request, Response, NextFunction } from 'express';
 import passport from 'passport';
+
 import { User } from '../models/User';
-
-// Extender la interfaz Request de Express para incluir el usuario de Passport y flash
-declare global {
-    namespace Express {
-        interface Request {
-            user?: User;
-            isAuthenticated(): boolean;
-            isUnauthenticated(): boolean;
-            logIn(user: User, callback: (err?: Error) => void): void;
-            logOut(callback: (err?: Error) => void): void;
-        }
-    }
-}
-
+import UserRepository from '../repositories/UserRepository';
 
 export class AuthController {
-
-    showLoginPage(req: Request, res: Response) {
-        res.render('login', {
-            pageTitle: 'Login',
-            error: req.flash('error')
-        });
+    constructor(private readonly userRepository: UserRepository) {
+        this.handleLogin = this.handleLogin.bind(this);
+        this.handleLogout = this.handleLogout.bind(this);
+        this.handleRegister = this.handleRegister.bind(this);
+        this.isAuthenticated = this.isAuthenticated.bind(this);
+        this.isAdmin = this.isAdmin.bind(this);
     }
 
-    handleLogin(req: Request, res: Response, next: NextFunction) {
-        passport.authenticate('local', (err: any, user: User, info: any) => {
+    showLoginPage(_req: Request, res: Response): void {
+        res.render('login', { pageTitle: 'Login' });
+    }
+
+    handleLogin(req: Request, res: Response, next: NextFunction): void {
+        passport.authenticate('local', (err: unknown, user: User | false, info?: { message?: string }) => {
             if (err) {
                 return next(err);
             }
             if (!user) {
-                req.flash('error', info.message);
+                req.flash('error', info?.message || 'Credenciales incorrectas.');
                 return res.redirect('/login');
             }
-            req.logIn(user, (err) => {
-                if (err) {
-                    return next(err);
+
+            req.logIn(user, (loginError) => {
+                if (loginError) {
+                    return next(loginError);
                 }
-                // Redirige a la página principal del panel si el login es exitoso
                 return res.redirect('/admin');
             });
         })(req, res, next);
     }
 
-    handleLogout(req: Request, res: Response, next: NextFunction) {
+    handleLogout(req: Request, res: Response, next: NextFunction): void {
         req.logout((err) => {
             if (err) {
                 return next(err);
             }
-            // Destruye completamente la sesión
-            req.session.destroy((err) => {
-                if (err) {
-                    console.error('Error al destruir la sesión:', err);
-                    return next(err);
+
+            req.session.destroy((destroyError) => {
+                if (destroyError) {
+                    console.error('Error al destruir la sesión:', destroyError);
+                    return next(destroyError);
                 }
-                // Limpia la cookie de sesión del navegador
+
                 res.clearCookie('connect.sid');
                 res.redirect('/login');
             });
         });
     }
 
-    showRegisterPage(req: Request, res: Response) {
-        res.render('register', {
-            pageTitle: 'Registro de Usuario',
-            error: req.flash('error')
-        });
+    showRegisterPage(_req: Request, res: Response): void {
+        res.render('register', { pageTitle: 'Registro de Usuario' });
     }
 
-    async handleRegister(req: Request, res: Response) {
+    async handleRegister(req: Request, res: Response): Promise<void> {
         const { username, password } = req.body;
-        if (!username || !password) {
+
+        if (typeof username !== 'string' || typeof password !== 'string' || !username || !password) {
             req.flash('error', 'Nombre de usuario y contraseña son requeridos.');
             return res.redirect('/register');
         }
 
         try {
-            await User.createUser(username, password);
+            await this.userRepository.createUser(username, password);
             req.flash('success', 'Usuario registrado exitosamente. Por favor, inicia sesión.');
             res.redirect('/login');
-        } catch (error: any) {
-            req.flash('error', error.message);
+        } catch (error) {
+            const message = error instanceof Error ? error.message : 'No se pudo registrar el usuario.';
+            req.flash('error', message);
             res.redirect('/register');
         }
     }
 
-    // Middleware para asegurar que solo usuarios autenticados puedan acceder a ciertas rutas
-    isAuthenticated(req: Request, res: Response, next: NextFunction) {
+    isAuthenticated(req: Request, res: Response, next: NextFunction): void {
         if (req.isAuthenticated()) {
             return next();
         }
@@ -95,10 +85,9 @@ export class AuthController {
         res.redirect('/login');
     }
 
-    isAdmin(req: Request, res: Response, next: NextFunction) {
-        // Asumiendo que el usuario 'admin' es el único que puede registrar
-        if (req.isAuthenticated() && (req.user as User).username === 'admin') {
-             return next();
+    isAdmin(req: Request, res: Response, next: NextFunction): void {
+        if (req.isAuthenticated() && (req.user as User | undefined)?.username === 'admin') {
+            return next();
         }
         req.flash('error', 'Acceso no autorizado para registrar usuarios.');
         res.redirect('/login');

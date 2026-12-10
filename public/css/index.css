@@ -1,94 +1,125 @@
-:root{
+:root {
     --fondo: #ffffff;
     --opacidad: rgba(0, 0, 0, 0.5);
-    --font-1: #000;
-    --font-2: #fff;
-    --font-3: #999;
+    --font-1: #1f2933;
+    --font-2: #ffffff;
+    --font-3: #5b6672;
     --blue: #3ba7d6;
 }
-.beneficios .reasons-grid {
-    display: flex;
-    flex-wrap: wrap;
-    justify-content: space-around;
-    gap: 30px;
+
+/* Beneficios */
+.beneficios h2 {
     text-align: center;
-    .reason-item {
-        padding: 10px;
-        max-width: 200px;
-        border: 1px solid #eee;
-        border-radius: 8px;
-        background-color: #fff;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-        i {
-            font-size: 3em; 
-            color: #007bff;
-            margin-bottom: 15px;
-        }
-    }
+    margin-bottom: 2.5rem;
 }
-.cta-buttons{
-    display: flex;
-    flex-wrap: wrap;
-    gap: 20px;
+
+.beneficios .reasons-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 1.5rem;
+    max-width: 1100px;
+    margin: 0 auto;
+    text-align: center;
 }
+
+.beneficios .reason-item {
+    height: 100%;
+    padding: 2rem 1.4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+.beneficios .reason-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+.beneficios .reason-item i {
+    display: block;
+    font-size: 2.5rem;
+    color: var(--blue);
+    margin-bottom: 1rem;
+}
+
+.beneficios .reason-item h3 {
+    margin-bottom: 0.6rem;
+}
+
+.beneficios .reason-item p {
+    color: var(--font-3);
+    margin-bottom: 0;
+}
+
+/* Trayectoria */
 .trajectory-content {
     display: flex;
-    gap: 40px;
+    gap: 2.5rem;
     align-items: flex-start;
     flex-wrap: wrap;
-    p {
-        flex-grow: 1;
-    }
-}
-#services-summary{
-    display: flex;
-    flex-direction: column;
-    justify-content: space-between;
-    align-items: center;
-    gap: 50px;
-    .service-types {
-        display: flex;
-        justify-content: space-around;
-        gap: 30px;
-        flex-wrap: wrap;
-        text-align: center;
-     .service-type-item {
-        max-width: 400px;
-        padding: 20px;
-        border-radius: 8px;
-        background-color: #fff;
-        box-shadow: 0 2px 5px rgba(0,0,0,0.05);
-         i {
-            font-size: 3em;
-            color: #007bff;
-            margin-bottom: 15px;
-       }
-    }
-}
+    max-width: 1100px;
 }
 
+.trajectory-content p {
+    flex: 1 1 320px;
+    margin-bottom: 0;
+}
 
+/* Resumen de servicios */
+#services-summary {
+    background-color: var(--surface-alt);
+    text-align: center;
+}
 
+#services-summary .service-types {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 1.5rem;
+    max-width: 900px;
+    margin: 2rem auto;
+    text-align: center;
+}
+
+#services-summary .service-type-item {
+    height: 100%;
+    padding: 2rem 1.5rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius);
+    background-color: #ffffff;
+    box-shadow: var(--shadow-sm);
+    transition: transform 0.18s ease, box-shadow 0.18s ease;
+}
+
+#services-summary .service-type-item:hover {
+    transform: translateY(-4px);
+    box-shadow: var(--shadow-md);
+}
+
+#services-summary .service-type-item i {
+    display: block;
+    font-size: 2.5rem;
+    color: var(--blue);
+    margin-bottom: 1rem;
+}
+
+#services-summary .service-type-item h3 {
+    margin-bottom: 0.5rem;
+}
+
+#services-summary .service-type-item p {
+    color: var(--font-3);
+}
+
+#services-summary > p {
+    margin-bottom: 0;
+}
+
+/* Responsive */
 @media (max-width: 768px) {
-    h1 { font-size: 2em; }
-    h2 { font-size: 1.8em; }
-    h3 { font-size: 1.3em; }
-
-    .beneficios .reasons-grid {
-        display: flex;
-        flex-wrap: wrap;
-        justify-content: space-around;
-        gap: 10px;
-        text-align: center;
-        .reason-item {
-            padding: 10px;
-            max-width: 500px;
-            border: 1px solid #ccc;
-            i {
-                font-size: 3em; 
-                color: #007bff;
-                margin-bottom: 15px;
-            }
-        }
+    .beneficios .reasons-grid,
+    #services-summary .service-types {
+        gap: 1rem;
     }
 }

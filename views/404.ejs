@@ -5,42 +5,26 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title><%= pageTitle || 'Página no encontrada' %></title>
     <link href="/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-    <style>
-        body {
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            min-height: 100vh;
-            background-color: #f8f9fa; /* Color de fondo claro de Bootstrap */
-            color: #495057; /* Color de texto de Bootstrap */
-            text-align: center;
-            padding: 20px;
-        }
-        .container {
-            max-width: 600px;
-        }
-        h1 {
-            font-size: 6rem;
-            margin-bottom: 0.5rem;
-            color: #dc3545; /* Color rojo de Bootstrap */
-        }
-        p {
-            font-size: 1.25rem;
-            margin-bottom: 1.5rem;
-        }
-        a {
-            font-size: 1rem;
-        }
-    </style>
+    <link href="/bootstrap-icons/bootstrap-icons.css" rel="stylesheet">
+    <link rel="stylesheet" href="/css/style.css">
 </head>
-<body>
-    <div class="container">
-        <h1>404</h1>
-        <p>¡Ups! La página que buscas no se encuentra.</p>
-        <p>Parece que te has perdido en el ciberespacio.</p>
-        <a href="/" class="btn btn-primary">Volver a la página de inicio</a>
-    </div>
-
+<body class="auth-page d-flex align-items-center justify-content-center">
+    <main class="container">
+        <div class="row justify-content-center">
+            <div class="col-md-8 col-lg-6">
+                <div class="card auth-card text-center">
+                    <div class="card-body p-4 p-md-5">
+                        <h1 class="display-1 fw-bold mb-2" style="color: var(--brand);">404</h1>
+                        <p class="fs-4 fw-semibold mb-2">¡Ups! La página que buscas no se encuentra.</p>
+                        <p class="text-muted mb-4">Parece que te has perdido en el ciberespacio.</p>
+                        <a href="/" class="btn btn-primary">
+                            <i class="bi bi-house-door me-1"></i> Volver a la página de inicio
+                        </a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </main>
     <script src="/bootstrap/js/bootstrap.bundle.min.js"></script>
 </body>
 </html>
