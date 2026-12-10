@@ -1,31 +1,25 @@
 import nodemailer from 'nodemailer';
-import dotenv from 'dotenv';
 
-dotenv.config();
+import { env } from '../config/env';
 
 class MailerService {
     private transporter: nodemailer.Transporter | null = null;
 
     constructor() {
-        if (
-            !process.env.EMAIL_HOST ||
-            !process.env.EMAIL_PORT ||
-            !process.env.EMAIL_USER ||
-            !process.env.EMAIL_PASS ||
-            !process.env.EMAIL_NAME
-        ) {
+        if (!env.mail.enabled) {
             console.warn('ADVERTENCIA: Variables de entorno de correo no configuradas.');
-        } else {
-            this.transporter = nodemailer.createTransport({
-                host: process.env.EMAIL_HOST,
-                port: parseInt(process.env.EMAIL_PORT),
-                secure: process.env.EMAIL_SECURE === 'true',
-                auth: {
-                    user: process.env.EMAIL_USER,
-                    pass: process.env.EMAIL_PASS,
-                },
-            });
+            return;
         }
+
+        this.transporter = nodemailer.createTransport({
+            host: env.mail.host,
+            port: env.mail.port,
+            secure: env.mail.secure,
+            auth: {
+                user: env.mail.user,
+                pass: env.mail.pass,
+            },
+        });
     }
 
     // Método base para enviar correo
@@ -37,11 +31,11 @@ class MailerService {
     ): Promise<void> {
         if (!this.transporter) throw new Error('Servicio de correo no configurado.');
         const recipients = Array.isArray(to) ? [...to] : [to];
-        if (sendToTeacher && process.env.TEACHER_EMAIL && !recipients.includes(process.env.TEACHER_EMAIL)) {
-            recipients.push(process.env.TEACHER_EMAIL);
+        if (sendToTeacher && env.mail.teacherEmail && !recipients.includes(env.mail.teacherEmail)) {
+            recipients.push(env.mail.teacherEmail);
         }
         await this.transporter.sendMail({
-            from: `"${process.env.EMAIL_NAME}" <${process.env.EMAIL_USER}>`,
+            from: `"${env.mail.name}" <${env.mail.user}>`,
             to: recipients,
             subject,
             html,

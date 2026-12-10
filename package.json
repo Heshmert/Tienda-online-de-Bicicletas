@@ -1,12 +1,13 @@
 {
   "name": "task-0",
   "version": "1.0.0",
-  "main": "index.js",
+  "main": "dist/server.js",
   "scripts": {
     "test": "echo \"Error: no test specified\" && exit 1",
-    "start": "node dist/app.js",
+    "start": "node dist/server.js",
     "build": "tsc",
-    "dev": "npm run build && npm run start"
+    "dev": "npm run build && npm run start",
+    "typecheck": "tsc --noEmit"
   },
   "keywords": [],
   "author": "Juan Gonzalez",
